@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Juna · Web Designer & Developer</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* -------------------- RESET & GLOBAL -------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b0c10;
+      color: #eaeef2;
+      line-height: 1.5;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #1e1f2a; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(45deg, #c6a4ff, #6e8cfa); border-radius: 10px; }
+
+    /* -------------------- 3D BACKGROUND CUBES -------------------- */
+    #canvas-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.25;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle at 20% 30%, rgba(10, 12, 18, 0.8), #0b0c10 90%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* -------------------- WRAPPER KONTEN -------------------- */
+    .content-wrapper {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* -------------------- TYPOGRAPHY & GLASSMORPHISM -------------------- */
+    h1, h2, h3 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      line-height: 1.1;
+      background: linear-gradient(to right, #ffffff, #cfbaff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #a27eff, #5f8cff);
+      border-radius: 4px;
+    }
+
+    .glass-card {
+      background: rgba(20, 22, 36, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(160, 140, 255, 0.2);
+      border-radius: 28px;
+      box-shadow: 0 25px 40px -20px rgba(0,0,0,0.8);
+    }
+
+    /* -------------------- NAVBAR -------------------- */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(145deg, #fff, #b7a0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: white;
+      border-bottom-color: #a27eff;
+    }
+
+    /* -------------------- HERO SECTION -------------------- */
+    section {
+      padding: 4rem 0;
+    }
+    .hero {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+    }
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .hero-content {
+      flex: 1 1 450px;
+    }
+    .hero-content .badge {
+      display: inline-block;
+      background: rgba(162, 126, 255, 0.15);
+      border: 1px solid rgba(162, 126, 255, 0.5);
+      backdrop-filter: blur(4px);
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      color: #cfbaff;
+    }
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #a6b3cf;
+      max-width: 550px;
+      margin: 1.2rem 0 2rem;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: linear-gradient(145deg, #6d4aff, #4b6cff);
+      border: none;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: white;
+      box-shadow: 0 15px 25px -8px #3a40aa80;
+      border: 1px solid rgba(255,255,255,0.2);
+      text-decoration: none;
+      display: inline-block;
+      transition: 0.25s;
+    }
+    .btn-primary:hover {
+      transform: scale(1.03);
+      box-shadow: 0 20px 30px -8px #5f4ad9;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      color: white;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-outline:hover {
+      border-color: #a27eff;
+      background: rgba(162, 126, 255, 0.1);
+    }
+    .hero-3d-card {
+      flex: 1 1 280px;
+      min-width: 250px;
+      transform-style: preserve-3d;
+      transform: rotateY(2deg) rotateX(4deg);
+      transition: transform 0.5s ease;
+    }
+    .hero-3d-card:hover {
+      transform: rotateY(0deg) rotateX(0deg) scale(1.02);
+    }
+    .floating-card {
+      background: rgba(25, 28, 43, 0.7);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(200, 180, 255, 0.25);
+      border-radius: 32px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 40px 60px -10px #00000080;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .avatar-3d {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7f6aff, #ac92ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.2rem;
+      font-weight: 800;
+      margin-bottom: 1.2rem;
+      border: 3px solid rgba(255,255,255,0.4);
+      box-shadow: 0 20px 30px -10px #000000;
+    }
+
+    /* -------------------- TENTANG -------------------- */
+    .about-grid {
+      display: flex;
+      gap: 2.5rem;
+      align-items: stretch;
+      flex-wrap: wrap;
+    }
+    .about-text {
+      flex: 2;
+      padding: 2rem;
+    }
+    .about-text h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      color: #f0eaff;
+    }
+    .about-text p {
+      color: #b6c2dc;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .about-highlight {
+      flex: 1;
+      background: rgba(30, 25, 50, 0.6);
+      border-radius: 24px;
+      padding: 2rem 1.5rem;
+      border: 1px solid #313558;
+      backdrop-filter: blur(6px);
+    }
+    .about-highlight ul {
+      list-style: none;
+    }
+    .about-highlight li {
+      margin: 1rem 0;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .about-highlight i {
+      color: #a27eff;
+      width: 24px;
+    }
+
+    /* -------------------- KETERAMPILAN -------------------- */
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .skill-tag {
+      background: rgba(162, 126, 255, 0.1);
+      border: 1px solid rgba(162, 126, 255, 0.4);
+      backdrop-filter: blur(4px);
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .skill-tag:hover {
+      background: #4a3d8c;
+      border-color: white;
+      transform: translateY(-2px);
+    }
+
+    /* -------------------- PORTOFOLIO (grid rapi) -------------------- */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .portfolio-item {
+      background: rgba(16, 18, 28, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(130, 100, 220, 0.3);
+      border-radius: 26px;
+      padding: 1.5rem;
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .portfolio-item:hover {
+      transform: translateY(-6px);
+      border-color: #9c87ff;
+      box-shadow: 0 30px 45px -15px #3c2f80;
+    }
+    .portfolio-icon {
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(45deg, #b7a0ff, #6e8cfa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .portfolio-item h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.2rem;
+    }
+    .portfolio-sub {
+      color: #a27eff;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      font-size: 0.9rem;
+    }
+    .image-placeholder {
+      width: 100%;
+      height: 150px;
+      background: linear-gradient(145deg, #2a2645, #1c1e30);
+      border-radius: 18px;
+      margin: 1rem 0;
+      border: 1px dashed #5f4a9b;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .image-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .portfolio-item:hover .image-placeholder img {
+      transform: scale(1.05);
+    }
+    .portfolio-item p {
+      color: #b1bedb;
+      font-size: 0.95rem;
+      margin-top: 0.5rem;
+    }
+
+    /* -------------------- KONTAK DENGAN MAP & SOSIAL MEDIA (RAPI) -------------------- */
+    .contact-section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    /* Info kontak (alamat, telepon, email) dalam kotak glass */
+    .contact-info {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      background: rgba(20, 22, 36, 0.5);
+      backdrop-filter: blur(10px);
+      border-radius: 40px;
+      padding: 1.8rem 1.5rem;
+      border: 1px solid rgba(162,126,255,0.2);
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1rem;
+      color: #ccd6f6;
+      background: rgba(0,0,0,0.2);
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .contact-item i {
+      color: #a27eff;
+      font-size: 1.2rem;
+      width: 24px;
+    }
+    .contact-item span {
+      word-break: break-word;
+    }
+
+    /* Maps embed */
+    .map-container {
+      width: 100%;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 2px solid rgba(162,126,255,0.25);
+      box-shadow: 0 20px 30px -10px black;
+    }
+    .map-container iframe {
+      display: block;
+      width: 100%;
+      height: 280px;
+      border: 0;
+    }
+
+    /* Social links - rapi di tengah */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 1rem 0 0.5rem;
+    }
+    .social-links a {
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      color: white;
+      background: linear-gradient(145deg, #3a2a6b, #4f3e9e);
+      transition: 0.3s;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 8px 15px -5px #00000080;
+    }
+    .social-links a:hover {
+      transform: translateY(-5px);
+      background: #5f4ad9;
+      box-shadow: 0 15px 20px -5px #3f2e9e;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 0;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: #99a5c5;
+      border-top: 1px solid #1f2338;
+    }
+
+    /* -------------------- RESPONSIVE UNTUK HP -------------------- */
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      h2 { font-size: 2rem; }
+      .hero-grid { gap: 2rem; }
+      .hero-content .badge { font-size: 0.8rem; }
+      .btn-primary, .btn-outline { padding: 0.8rem 1.8rem; font-size: 0.95rem; }
+      
+      .contact-info {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.5rem;
+      }
+      .contact-item {
+        width: 100%;
+        justify-content: center;
+      }
+      .map-container iframe {
+        height: 220px;
+      }
+      .social-links a {
+        width: 48px;
+        height: 48px;
+        font-size: 1.3rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .content-wrapper { padding: 0 1rem; }
+      h2 { font-size: 1.8rem; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .contact-item { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Canvas 3D -->
+  <div id="canvas-container"></div>
+  <div class="overlay"></div>
+
+  <div class="content-wrapper">
+    <!-- Navigation -->
+    <nav>
+      <span class="logo">✦ JUNAEDI</span>
+      <div class="nav-links">
+        <a href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#keterampilan">Keterampilan</a>
+        <a href="#portofolio">Proyek</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="beranda">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <span class="badge"><i class="fas fa-crown" style="margin-right: 6px;"></i> WEB DESIGNER & PUBLIC SPEAKER</span>
+          <h1>Hallo, Saya Juna</h1>
+          <p>Sebagai seorang desainer web berpengalaman, saya ahli dalam merancang situs web yang responsif dan menarik, serta menguasai penggunaan Microsoft Word, Excel, dan PowerPoint untuk mendukung pekerjaan administratif dan presentasi.</p>
+          <div class="hero-cta">
+            <a href="#tentang" class="btn-primary"><i class="fas fa-user" style="margin-right: 8px;"></i>Learn More</a>
+            <a href="#kontak" class="btn-outline">Hubungi saya</a>
+          </div>
+        </div>
+        <div class="hero-3d-card">
+          <div class="floating-card">
+            <div class="avatar-3d">JN</div>
+            <h3 style="font-size: 1.8rem;">Juna</h3>
+            <p style="color: #b9adff; margin-bottom: 10px;">@_Mynms.juna</p>
+            <div style="display: flex; gap: 0.8rem; margin-top: 0.5rem;">
+              <i class="fab fa-html5"></i>
+              <i class="fab fa-css3-alt"></i>
+              <i class="fab fa-js"></i>
+              <i class="fab fa-php"></i>
+              <i class="fas fa-database"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG SAYA -->
+    <section id="tentang">
+      <h2>Tentang Saya</h2>
+      <div class="about-grid">
+        <div class="about-text glass-card">
+          <h3>Saya adalah desainer web yang terampil dalam Front-End dan Back-End</h3>
+          <p>Saya menguasai Microsoft Word, Excel, dan PowerPoint untuk membantu mewujudkan desain berkualitas sambil mendukung tugas administratif dan pengelolaan data. Selain di bidang tersebut, saya juga senang berbicara di depan umum. Dengan kemampuan publik speaking yang saya miliki, saya sangat percaya diri dengan kemampuan yang saya miliki ketika berbicara di depan umum.</p>
+          <p><i class="fas fa-check-circle" style="color: #a27eff; margin-right: 8px;"></i> Front-End & Back-End development</p>
+          <p><i class="fas fa-check-circle" style="color: #a27eff; margin-right: 8px;"></i> Desain responsif & interaktif</p>
+          <p><i class="fas fa-check-circle" style="color: #a27eff; margin-right: 8px;"></i> Public speaking & presentasi</p>
+        </div>
+        <div class="about-highlight">
+          <ul>
+            <li><i class="fas fa-laptop-code"></i> -1 Tahun Pengalaman</li>
+            <li><i class="fas fa-project-diagram"></i> 15+ proyek selesai</li>
+            <li><i class="fas fa-users"></i> Public speaker event</li>
+            <li><i class="fas fa-graduation-cap"></i> Manajemen Informatika</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- KETERAMPILAN -->
+    <section id="keterampilan">
+      <h2>Keterampilan</h2>
+      <div class="glass-card" style="padding: 2rem;">
+        <div class="skill-tags">
+          <span class="skill-tag">Android Studio (App)</span>
+          <span class="skill-tag">Visual Studio (App)</span>
+          <span class="skill-tag">C++</span>
+          <span class="skill-tag">Web Development (HTML, CSS, JS)</span>
+          <span class="skill-tag">Backend Development (PHP)</span>
+          <span class="skill-tag">Database Management (MySQL, Firebase)</span>
+          <span class="skill-tag">Graphic Design (Canva, Balsamiq)</span>
+          <span class="skill-tag">Microsoft Office (Word, Excel, Power Point)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTOFOLIO -->
+    <section id="portofolio">
+      <h2>Proyek saya</h2>
+      <div class="portfolio-grid">
+        <!-- Proyek 1 -->
+        <div class="portfolio-item">
+          <div class="portfolio-icon"><i class="fas fa-laptop"></i></div>
+          <h3>Landing Page</h3>
+          <div class="portfolio-sub">proyek 1</div>
+          <div class="image-placeholder">
+            <img src="p4.png" alt="Landing Page Project">
+          </div>
+          <p>Saya membuat desain web dengan menggunakan HTML dan CSS dimana ini hanya tampilan website landing page.</p>
+        </div>
+        <!-- Proyek 2 -->
+        <div class="portfolio-item">
+          <div class="portfolio-icon"><i class="fas fa-database"></i></div>
+          <h3>crud Admin</h3>
+          <div class="portfolio-sub">proyek 2</div>
+          <div class="image-placeholder">
+               <img src="p2.png" alt="CRUD Project">
+          </div>
+          <p>Saya membuat project tentang inputan data menggunakan php yang terhubung ke database mysql agar dapat menyimpan dan merekam data.</p>
+        </div>
+        <!-- Proyek 3 -->
+        <div class="portfolio-item">
+          <div class="portfolio-icon"><i class="fas fa-shopping-cart"></i></div>
+          <h3>E-commerce website</h3>
+          <div class="portfolio-sub">shopping · proyek 3</div>
+          <div class="image-placeholder">
+               <img src="p3.png" alt="E-commerce Project">
+          </div>
+          <p>Saya membuat sistem pemesanan buah-buahan mengunakan php + html yang terhubung dengan database mysql.</p>
+        </div>
+        <!-- Proyek 4 -->
+        <div class="portfolio-item">
+          <div class="portfolio-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>undangan digital</h3>
+          <div class="portfolio-sub">Undangan Digital · proyek 4</div>
+          <div class="image-placeholder">
+               <img src="p6.png" alt="Undangan Project">
+          </div>
+          <p>saya membuat project tentang undangan digital untuk pernikahan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK DENGAN MAP & SOSIAL MEDIA (TIDAK TABRAKAN) -->
+    <section id="kontak" class="contact-section glass-card">
+      <h2 style="text-align: center; display: block;">Lokasi Saya</h2>
+      
+      
+
+        <!-- Google Maps lokasi -->
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31686.288755505542!2d107.48837123476562!3d-6.9161585000000025!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e56bf07207a1%3A0x3281bb88433df8fd!2sPos%20Satpam%20Perumahan%20Graha%20Kencana%20Blok%20G!5e0!3m2!1sid!2sid!4v1734019826055!5m2!1sid!2sid" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+         <h2 style="text-align: center; display: block;">Kontak Saya</h2>
+
+        <!-- Social Media Links -->
+        <div class="social-links">
+          <a href="https://instagram.com/_Mynms.juna" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://facebook.com/juna" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/6285709352996" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:juna20010616@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <span>© 2025 Juna All Rights Reserved</span>
+    </footer>
+  </div>
+
+  <!-- Three.js library -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.126.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+
+    const scene = new THREE.Scene();
+    scene.background = null;
+
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.z = 16;
+    camera.position.y = 2;
+    camera.rotation.x = 0.1;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+    const ambientLight = new THREE.AmbientLight(0x404066);
+    scene.add(ambientLight);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    dirLight.position.set(5, 10, 7);
+    scene.add(dirLight);
+    const backLight = new THREE.PointLight(0x5f4aff, 1);
+    backLight.position.set(-5, 0, -5);
+    scene.add(backLight);
+
+    const cubes = [];
+    const colors = [0x7a6aff, 0x9f8cff, 0x6b8cff, 0xb7a0ff, 0x4b3bb0];
+    
+    for (let i = 0; i < 40; i++) {
+      const size = Math.random() * 0.7 + 0.3;
+      const geometry = new THREE.BoxGeometry(size, size, size);
+      const material = new THREE.MeshStandardMaterial({
+        color: colors[Math.floor(Math.random() * colors.length)],
+        emissive: 0x221144,
+        roughness: 0.3,
+        metalness: 0.5,
+        transparent: true,
+        opacity: 0.3 + Math.random() * 0.3,
+      });
+      const cube = new THREE.Mesh(geometry, material);
+      
+      cube.position.x = (Math.random() - 0.5) * 30;
+      cube.position.y = (Math.random() - 0.5) * 20;
+      cube.position.z = (Math.random() - 5) * 12 - 10;
+      
+      cube.rotation.x = Math.random() * Math.PI;
+      cube.rotation.y = Math.random() * Math.PI;
+      
+      scene.add(cube);
+      cubes.push({
+        mesh: cube,
+        speedRot: 0.001 + Math.random() * 0.004,
+        initialY: cube.position.y,
+      });
+    }
+
+    const particleGeo = new THREE.BufferGeometry();
+    const particleCount = 600;
+    const posArray = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount * 3; i += 3) {
+      posArray[i] = (Math.random() - 0.5) * 50;
+      posArray[i+1] = (Math.random() - 0.5) * 35;
+      posArray[i+2] = (Math.random() - 20) * 8 - 15;
+    }
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+    const particleMat = new THREE.PointsMaterial({ color: 0xa28eff, size: 0.06, transparent: true, opacity: 0.5 });
+    const particles = new THREE.Points(particleGeo, particleMat);
+    scene.add(particles);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      
+      const elapsedTime = performance.now() * 0.001;
+
+      cubes.forEach(cube => {
+        cube.mesh.rotation.x += cube.speedRot * 0.7;
+        cube.mesh.rotation.y += cube.speedRot;
+        cube.mesh.position.y = cube.initialY + Math.sin(elapsedTime * 1.5 + cube.mesh.position.x) * 0.25;
+      });
+
+      particles.rotation.y += 0.0002;
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+
+  <!-- Smooth scroll -->
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
